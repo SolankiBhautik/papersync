@@ -122,6 +122,8 @@ interface InvoiceData {
   consultancyFees: number
   taxationFees: number
   otherCharges: number
+  extraDescription?: string
+  extraAmount?: number
   paymentType?: string // Added to handle payment type
   paymentDate?: Date
 }
@@ -157,7 +159,8 @@ const InvoicePDF = ({ data }: { data: InvoiceData }) => {
     data.taxConsultancy +
     data.consultancyFees +
     data.taxationFees +
-    data.otherCharges
+    data.otherCharges +
+    (data.extraAmount || 0)
   )
 
   const numberToWords = (num: number): string => {
@@ -235,15 +238,17 @@ const InvoicePDF = ({ data }: { data: InvoiceData }) => {
         </View>
 
         <View style={[styles.companyInfo, { textAlign: 'center', paddingBottom: 10, borderBottomWidth: 1, borderBottomColor: '#000' }]}>
-          <Text>Shivparvai Tenament, Top3 Circle, Ring road,</Text>
-          <Text>Bhavnagar -364002</Text>
+          <Text>Office No. 209, Shivalik Icon 2nd floor,</Text>
+          <Text>Kamaniyanagar, Near Talaja jakatnaka,</Text>
+          <Text>Bhavnagar- 364002</Text>
           <Text>Phone: 8000103233</Text>
           <Text>Mail: mahadev.ac.consultancy@gmail.com</Text>
         </View>
 
         <Text style={styles.taxInvoice}>TAX INVOICE</Text>
 
-        <View style={styles.invoiceDetails}>
+        {/* Less space above the table when there is an extra row, so the total stays clear of the received box */}
+        <View style={[styles.invoiceDetails, { marginBottom: (data.extraDescription || data.extraAmount) ? 15 : 40 }]}>
           <View style={styles.invoiceBox}>
             <Text style={[styles.tableHeader, { padding: 4, borderBottomWidth: 1, borderBottomColor: '#000' }]}>
               BILL TO
@@ -332,6 +337,17 @@ const InvoicePDF = ({ data }: { data: InvoiceData }) => {
               <Text>{data.otherCharges.toFixed(2)}</Text>
             </View>
           </View>
+
+          {(data.extraDescription || data.extraAmount) ? (
+            <View style={styles.tableRow}>
+              <View style={[styles.tableCol, styles.descriptionCol]}>
+                <Text>{(data.extraDescription || '').toUpperCase()}</Text>
+              </View>
+              <View style={[styles.tableCol, styles.amountCol, { borderRightWidth: 0 }]}>
+                <Text>{(data.extraAmount || 0).toFixed(2)}</Text>
+              </View>
+            </View>
+          ) : null}
 
           <View style={[styles.tableRow, { borderBottomWidth: 0 }]}>
             <View style={[styles.tableCol, styles.descriptionCol]}>

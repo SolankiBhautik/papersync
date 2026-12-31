@@ -43,6 +43,8 @@ export async function POST(request: Request) {
       consultancyFees: parseFloat(data.consultancyFees),
       taxationFees: parseFloat(data.taxationFees),
       otherCharges: parseFloat(data.otherCharges),
+      extraDescription: (data.extraDescription || '').trim(),
+      extraAmount: parseFloat(data.extraAmount) || 0,
       createdAt: new Date().toISOString(),
       updatedAt: new Date().toISOString()
     }

@@ -48,6 +48,8 @@ export async function PUT(request, { params }) {
       consultancyFees: parseFloat(data.consultancyFees),
       taxationFees: parseFloat(data.taxationFees),
       otherCharges: parseFloat(data.otherCharges),
+      extraDescription: (data.extraDescription || '').trim(),
+      extraAmount: parseFloat(data.extraAmount) || 0,
       updatedAt: new Date().toISOString()
     }
 

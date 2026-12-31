@@ -14,6 +14,8 @@ export default function Home() {
     consultancyFees: '0',
     taxationFees: '0',
     otherCharges: '0',
+    extraDescription: '',
+    extraAmount: '0',
     paymentType: '',
     paymentDate: '',
   })
@@ -169,6 +171,36 @@ export default function Home() {
                 className="w-full bg-zinc-700 border border-gray-600 rounded-md p-2 text-white"
                 value={formData.otherCharges}
                 onChange={(e) => setFormData({...formData, otherCharges: (e.target.value)})}
+              />
+            </div>
+
+            {/* Extra Charge (description and amount entered by user) */}
+            <div className="md:col-start-1">
+              <label className="block text-sm font-medium mb-1">
+                Extra Charge Description (Optional)
+              </label>
+              <input
+                type="text"
+                required={Number(formData.extraAmount) !== 0}
+                maxLength={100}
+                placeholder="e.g. GST Registration Fees"
+                className="w-full bg-zinc-700 border border-gray-600 rounded-md p-2 text-white"
+                value={formData.extraDescription}
+                onChange={(e) => setFormData({...formData, extraDescription: e.target.value})}
+              />
+            </div>
+
+            <div>
+              <label className="block text-sm font-medium mb-1">
+                Extra Charge Amount
+              </label>
+              <input
+                type="number"
+                required
+                step="1"
+                className="w-full bg-zinc-700 border border-gray-600 rounded-md p-2 text-white"
+                value={formData.extraAmount}
+                onChange={(e) => setFormData({...formData, extraAmount: (e.target.value)})}
               />
             </div>
           </div>

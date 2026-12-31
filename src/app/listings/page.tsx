@@ -14,6 +14,7 @@ interface FormEntry {
   consultancyFees: number
   taxationFees: number
   otherCharges: number
+  extraAmount: number
 }
 
 interface ApiResponse {
@@ -189,7 +190,8 @@ export default function ListingsPage() {
                   entry.taxConsultancy +
                   entry.consultancyFees +
                   entry.taxationFees +
-                  entry.otherCharges
+                  entry.otherCharges +
+                  (entry.extraAmount || 0)
 
                 return (
                   <tr
